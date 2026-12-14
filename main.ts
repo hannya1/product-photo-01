@@ -12,6 +12,9 @@ if (words >= 120) throw new Error(`entry must stay under 120 words: ${words}`);
 for (const slot of ["[PRODUCT]", "[COLOR/MATERIAL]", "[ANGLE:", "[BACKGROUND:", "[LIGHTING:", "[LENS:", "[STYLE:"]) {
   if (!entry.includes(slot)) throw new Error(`missing slot ${slot}`);
 }
+if (!entry.startsWith("FORMULA:") || !entry.includes("\nEXAMPLE:")) {
+  throw new Error("entry needs a FORMULA line and an EXAMPLE line");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry, "utf8");
